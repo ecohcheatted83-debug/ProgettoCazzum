@@ -59,7 +59,12 @@ end
 
 
 %% Physical Parameters
-p.mass = 5.5;
+p.mass_true = 5.5;
+p.mass_controller = 0.9 * p.mass_true;   % controller starts with an underestimated mass
+p.mass_est = p.mass_controller;           % state of the adaptive estimator
+p.mass = p.mass_est;                      % kept for backwards compatibility in legacy routines
+p.mass_min = 0.7 * p.mass_true;
+p.mass_max = 1.3 * p.mass_true;
 p.J = diag([0.026,0.112,0.075]);
 p.g = 9.81;
 p.mu = 1;       % friction coefficient

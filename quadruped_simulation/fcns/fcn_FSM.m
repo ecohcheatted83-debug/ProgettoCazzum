@@ -131,7 +131,11 @@ bool_inStance = (FSM_ == 1);
 
 %% Gen ref traj
 % --- Xd/Ud ---
-[Xd,Ud] = fcn_gen_XdUd(t_,Xt,bool_inStance,p);
+if isfield(p,'use_waypoint_planner') && p.use_waypoint_planner
+    [Xd,Ud] = fcn_gen_waypoint_reference(t_,Xt,bool_inStance,p);
+else
+    [Xd,Ud] = fcn_gen_XdUd(t_,Xt,bool_inStance,p);
+end
 
 p = fcn_bound_ref_traj(p);
 

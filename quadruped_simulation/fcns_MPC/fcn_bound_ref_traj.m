@@ -5,7 +5,14 @@ function [p,Xt,Ut] = fcn_bound_ref_traj(p)
 % "High-speed bounding with the MIT Cheetah 2: Control design and experiments."
 % The International Journal of Robotics Research 36, no. 2 (2017): 167-192.
 
-[mass,J,g,Tst,Tsw] = deal(p.mass,p.J,p.g,p.Tst,p.Tsw);
+if isfield(p,'mass_est')
+    mass_ctrl = p.mass_est;
+elseif isfield(p,'mass')
+    mass_ctrl = p.mass;
+else
+    mass_ctrl = p.mass_true;
+end
+[mass,J,g,Tst,Tsw] = deal(mass_ctrl,p.J,p.g,p.Tst,p.Tsw);
 T = Tst + Tsw;
 Tair = 1/2 * (Tsw - Tst);
 
@@ -51,6 +58,6 @@ p.th_co = th_co;
 R0 = expm(hatMap([0;th0;0]));
 Xt = [0;0;p.z0;0;0;dz0;R0(:);0;dth0;0];
 Xt(19:30) = p.pf34(:);
-Ut = repmat([0;0;1/4*p.mass*p.g],[4,1]);
+Ut = repmat([0;0;1/4*mass*p.g],[4,1]);
 
 end

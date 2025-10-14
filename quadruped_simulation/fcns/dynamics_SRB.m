@@ -1,7 +1,11 @@
 function dXdt = dynamics_SRB(t,Xt,Ut,Xd,U_ext,p)
 
 %% parameters
-mass = p.mass;
+if isfield(p,'mass_true')
+    mass = p.mass_true;
+else
+    mass = p.mass;
+end
 J = p.J;       % inertia tensor in body frame {B}
 g = 9.81;
 

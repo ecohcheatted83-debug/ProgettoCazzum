@@ -7,6 +7,14 @@ acc_d = p.acc_d;
 vel_d = p.vel_d;
 yaw_d = p.yaw_d;
 
+if isfield(p,'mass_est')
+    mass_ref = p.mass_est;
+elseif isfield(p,'mass')
+    mass_ref = p.mass;
+else
+    mass_ref = p.mass_true;
+end
+
 %% generate reference trajectory
 % X = [pc dpc eta wb]
 lent = length(t);
@@ -47,7 +55,7 @@ for ii = 1:lent
         if sum_inStance == 0    % four legs in swing
             Ud(:,ii) = zeros(12,1);
         else
-            Ud([3,6,9,12],ii) = bool_inStance(:,ii)*(p.mass*p.g/sum_inStance);
+            Ud([3,6,9,12],ii) = bool_inStance(:,ii)*(mass_ref*p.g/sum_inStance);
         end
     end
 end

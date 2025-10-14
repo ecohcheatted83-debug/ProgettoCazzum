@@ -14,7 +14,13 @@ pf34 = reshape(Xt(19:30),[3,4]);
 
 %% constants for linear matrices
 % [x,v,eta,w,constant]
-[Cx_x,Cx_v,Cv_v,Cv_u,Cv_c] = eta_co_xv(Ut,dt,p.mass,p.g);
+[ifield, mass_ctrl] = deal(isfield(p,'mass_est'),0);
+if ifield
+    mass_ctrl = p.mass_est;
+else
+    mass_ctrl = p.mass;
+end
+[Cx_x,Cx_v,Cv_v,Cv_u,Cv_c] = eta_co_xv(Ut,dt,mass_ctrl,p.g);
 [CE_eta, CE_w, CE_c] = eta_co_R(Rop,wop,dt);
 [Cw_x,Cw_eta,Cw_w, Cw_u, Cw_c] = eta_co_w(xop,Rop,wop,Ut,dt,p.J,pf34);
 
